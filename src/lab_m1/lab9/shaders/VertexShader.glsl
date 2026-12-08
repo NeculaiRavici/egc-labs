@@ -17,7 +17,8 @@ out vec2 texcoord;
 
 void main()
 {
-    // TODO(student): Pass v_texture_coord as output to fragment shader
+    // The texture coordinates are interpolated by the rasterizer for each fragment
+    texcoord = v_texture_coord;
 
     gl_Position = Projection * View * Model * vec4(v_position, 1.0);
 }

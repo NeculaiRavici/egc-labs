@@ -22,7 +22,7 @@ namespace m1
         void Update(float deltaTimeSeconds) override;
         void FrameEnd() override;
 
-        void RenderSimpleMesh(Mesh *mesh, Shader *shader, const glm::mat4 &modelMatrix, Texture2D *texture1 = NULL, Texture2D *texture2 = NULL);
+        void RenderSimpleMesh(Mesh *mesh, Shader *shader, const glm::mat4 &modelMatrix, Texture2D *texture1 = NULL, Texture2D *texture2 = NULL, bool isEarth = false);
         Texture2D *CreateRandomTexture(unsigned int width, unsigned int height);
 
         void OnInputUpdate(float deltaTime, int mods) override;
@@ -35,5 +35,15 @@ namespace m1
         void OnWindowResize(int width, int height) override;
 
         std::unordered_map<std::string, Texture2D *> mapTextures;
+
+        // Filters that can be selected for the random texture
+        GLenum minFilters[6] = { GL_NEAREST, GL_LINEAR, GL_NEAREST_MIPMAP_NEAREST,
+                                 GL_LINEAR_MIPMAP_NEAREST, GL_NEAREST_MIPMAP_LINEAR, GL_LINEAR_MIPMAP_LINEAR };
+        const char *minFilterNames[6] = { "GL_NEAREST", "GL_LINEAR", "GL_NEAREST_MIPMAP_NEAREST",
+                                          "GL_LINEAR_MIPMAP_NEAREST", "GL_NEAREST_MIPMAP_LINEAR", "GL_LINEAR_MIPMAP_LINEAR" };
+        GLenum magFilters[2] = { GL_NEAREST, GL_LINEAR };
+        const char *magFilterNames[2] = { "GL_NEAREST", "GL_LINEAR" };
+        int minFilterIndex = 5;     // GL_LINEAR_MIPMAP_LINEAR
+        int magFilterIndex = 0;     // GL_NEAREST (keeps the random pixels sharp up close)
     };
 }   // namespace m1
